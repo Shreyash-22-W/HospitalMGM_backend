@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 
 
 @Component
-public class TokenFilter extends AbstractGatewayFilterFactory<TokenFilter.Config> {
+public class  TokenFilter extends AbstractGatewayFilterFactory<TokenFilter.Config> {
     private static final String SECRET = "ccc8ebd652ecbac0269dcb8590f533ace119bc3188e44ea260f7598d98f42e061665dc96cdca5c094f441c95609bb49e1e21e29ea7839375e288587f6fef6acc";
 
 
@@ -28,7 +28,7 @@ public class TokenFilter extends AbstractGatewayFilterFactory<TokenFilter.Config
 
             String path = exchange.getRequest().getPath().toString();
 
-            if (path.equals("/user/login") || path.equals("/user/register")) {
+            if (path.equals("/user/login") || path.equals("/user/register") || path.startsWith("*/media") ) {
 
                 return chain.filter(exchange.mutate().request(r -> r.header("X-Secret-Key", "SECRET")).build());
             }

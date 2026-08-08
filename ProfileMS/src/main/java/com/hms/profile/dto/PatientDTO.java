@@ -17,6 +17,8 @@ public class PatientDTO
     private Long id;
     private String name;
     private String email;
+    private Long profilePictureId;
+
     private LocalDate dob;
     private String phone;
     private String address;
@@ -27,7 +29,7 @@ public class PatientDTO
 
     public Patient toEntity(){
 
-        return new Patient(this.id,this.name,this.email,this.dob,this.phone,this.address,this.aadharNo,this.bloodGroup,this.allergies,this.chronicDisease);
+        return new Patient(this.id,this.name,this.email,this.dob,this.profilePictureId,this.phone,this.address,this.aadharNo,this.bloodGroup,this.allergies,this.chronicDisease);
     }
 
 

@@ -10,6 +10,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -32,10 +35,13 @@ public class UserDTO
 
     private Long profileId;
 
+    private LocalDateTime createdAt;
+    private LocalDateTime updateAt;
+
 
     public User toEntity()
     {
-        return  new User(this.id,this.name,this.email,this.password,this.role,this.profileId);
+        return  new User(this.id,this.name,this.email,this.password,this.role,this.profileId,this.createdAt,this.updateAt);
     }
 
 }

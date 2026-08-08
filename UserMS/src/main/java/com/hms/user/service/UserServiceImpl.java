@@ -2,7 +2,10 @@ package com.hms.user.service;
 
 
 import com.hms.user.Exception.HMSUException;
+import com.hms.user.clients.Profile;
 import com.hms.user.clients.ProfileClient;
+import com.hms.user.dto.MonthlyRoleCountDTO;
+import com.hms.user.dto.RegistrationCountsDTO;
 import com.hms.user.dto.Roles;
 import com.hms.user.dto.UserDTO;
 import com.hms.user.entity.User;
@@ -12,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service("userService")
@@ -81,5 +85,35 @@ public class UserServiceImpl implements UserService
     @Override
     public UserDTO getUser(String email) throws HMSUException  {
         return userRepository.findByEmail(email).orElseThrow(()->new HMSUException("USER_NOT_FOUND")).toDTO();
+    }
+
+    @Override
+    public Long getProfile(Long id) throws HMSUException {
+
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new HMSUException("USER_NOT_FOUND"));
+
+        if (user.getRole().equals(Roles.DOCTOR)) {
+            return profileClient.getDoctor(id);
+        } else if (user.getRole().equals(Roles.PATIENT)) {
+            return profileClient.getPatient(id);
+        }
+
+        throw new HMSUException("INVALID_USER_ROLE");
+    }
+
+    @Override
+    public RegistrationCountsDTO getMonthlyRegistrationCounts() {
+
+        List<MonthlyRoleCountDTO> doctorCounts =
+                userRepository.countRegistrationsByRoleGroupedByMonth(Roles.DOCTOR);
+
+        List<MonthlyRoleCountDTO> patientCounts =
+                userRepository.countRegistrationsByRoleGroupedByMonth(Roles.PATIENT);
+
+        return new RegistrationCountsDTO(
+                doctorCounts,
+                patientCounts
+        );
     }
 }

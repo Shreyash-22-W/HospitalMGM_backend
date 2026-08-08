@@ -3,6 +3,7 @@ package com.hms.appointment.service;
 
 import com.hms.appointment.clients.ProfileClient;
 import com.hms.appointment.dto.DoctorName;
+import com.hms.appointment.dto.MedicineDTO;
 import com.hms.appointment.dto.PrescriptionDTO;
 import com.hms.appointment.dto.PrescriptionDetails;
 import com.hms.appointment.entity.Prescription;
@@ -20,11 +21,10 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 @Transactional
-public class PrescriptionServiceImpl implements PrescriptionService
-{
+public class PrescriptionServiceImpl implements PrescriptionService {
     private final PrescriptionRepository prescriptionRepository;
 
-    private final  MedicineService medicineService;
+    private final MedicineService medicineService;
 
     private final ProfileClient profileClient;
 
@@ -62,8 +62,6 @@ public class PrescriptionServiceImpl implements PrescriptionService
 
         return prescriptionDTO;
     }
-
-
 
 
     @Override
@@ -119,7 +117,91 @@ public class PrescriptionServiceImpl implements PrescriptionService
         return prescriptionDetails;
     }
 
+
+    @Override
+    public List<PrescriptionDetails> getPrescriptions() throws HMSUException {
+
+        List<Prescription> prescriptions =
+                (List<Prescription>) prescriptionRepository.findAll();
+
+        List<PrescriptionDetails> prescriptionDetails =
+                prescriptions.stream()
+                        .map(Prescription::toDetails)
+                        .toList();
+
+        List<Long> doctorIds =
+                prescriptionDetails.stream()
+                        .map(PrescriptionDetails::getDoctorId)
+                        .distinct()
+                        .toList();
+
+        List<Long> patientIds =
+                prescriptionDetails.stream()
+                        .map(PrescriptionDetails::getPatientId)
+                        .distinct()
+                        .toList();
+
+        List<DoctorName> doctorNames =
+                profileClient.getDoctorsById(doctorIds);
+
+        List<DoctorName> patientNames =
+                profileClient.getPatientsById(patientIds);
+
+        Map<Long, String> doctorMap =
+                doctorNames.stream()
+                        .collect(Collectors.toMap(
+                                DoctorName::getId,
+                                DoctorName::getName
+                        ));
+
+        // was never built — patientNames was fetched but never converted to a map
+        Map<Long, String> patientMap =
+                patientNames.stream()
+                        .collect(Collectors.toMap(
+                                DoctorName::getId,
+                                DoctorName::getName
+                        ));
+
+        prescriptionDetails.forEach(details -> {
+
+            String doctorName =
+                    doctorMap.get(details.getDoctorId());
+
+            // removed the wrong re-declaration of patientIds inside forEach
+            String patientName =
+                    patientMap.get(details.getPatientId());
+
+            if (doctorName != null) {
+                details.setDoctorName(doctorName);
+            } else {
+                details.setDoctorName("Unknown Doctor");
+            }
+
+            if (patientName != null) {
+                details.setPatientName(patientName);
+            } else {
+                details.setPatientName("Unknown Patient");
+            }
+
+        });
+
+        return prescriptionDetails;
     }
+
+
+    @Override
+    public List<MedicineDTO> getMedicineByPatientId(Long patientId)
+            throws HMSUException {
+
+        List<Long> pIds =
+                prescriptionRepository.findAllPreIdsByPatient(patientId);
+
+        return medicineService.getMedicinesByPrescriptionIds(pIds);
+    }
+}
+
+
+
 
 
 

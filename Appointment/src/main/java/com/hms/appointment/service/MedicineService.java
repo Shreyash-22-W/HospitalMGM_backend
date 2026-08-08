@@ -11,4 +11,6 @@ public interface MedicineService {
   List<MedicineDTO> saveAllMedicines(List<MedicineDTO> requestList);
 
   List<MedicineDTO> getAllMedicinesByPrescriptionId(Long prescriptionId);
+
+  public List<MedicineDTO>getMedicinesByPrescriptionIds(List<Long>PrescriptionIds);
 }

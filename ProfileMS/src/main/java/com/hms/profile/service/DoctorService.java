@@ -17,5 +17,7 @@ DoctorService
 
     public List<DoctorDropdown> getDoctorDropdowns() throws HMSUException;
 
+    public List<DoctorDTO> getAllDoctors() throws HMSUException;
+
     public List<DoctorDropdown> getDoctorsById(List<Long>ids) throws HMSUException;
 }

@@ -2,6 +2,7 @@ package com.hms.profile.service;
 
 import com.hms.profile.dto.DoctorDTO;
 import com.hms.profile.dto.DoctorDropdown;
+import com.hms.profile.entity.Doctor;
 import com.hms.profile.exception.HMSUException;
 import com.hms.profile.repository.DoctorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -63,5 +64,18 @@ public class DoctorServiceImpl implements DoctorService
     public List<DoctorDropdown> getDoctorsById(List<Long> ids) throws HMSUException {
         return doctorRepository.findAllDoctorDropdownsByIds(ids);
     }
+
+    @Override
+    public List<DoctorDTO> getAllDoctors() throws HMSUException {
+
+        return ((List<Doctor>) doctorRepository.findAll())
+                .stream()
+                .map(doctor -> doctor.toDTO())
+                .toList();
+    }
+
+
+
+
 }
 

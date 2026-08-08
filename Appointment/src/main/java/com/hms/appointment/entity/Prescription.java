@@ -55,6 +55,7 @@ public class Prescription
                 patientId,
                 doctorId,
                 null,
+                null,
                 appointment.getId(),
                 prescriptionDate,
                 notes,

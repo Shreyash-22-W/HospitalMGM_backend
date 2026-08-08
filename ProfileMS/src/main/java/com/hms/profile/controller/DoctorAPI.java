@@ -67,12 +67,28 @@ public class DoctorAPI
         );
     }
 
+    @GetMapping("/getAll")
+    public ResponseEntity<List<DoctorDTO>> getAllDoctors() throws HMSUException {
+        return new ResponseEntity<>(doctorService.getAllDoctors(), HttpStatus.OK);
+    }
+
+
+
+
     @GetMapping("/getDoctorsById")
     public ResponseEntity<List<DoctorDropdown>> getDoctorsById(
             @RequestParam List<Long> ids) throws HMSUException {
 
         return new ResponseEntity<>(
                 doctorService.getDoctorsById(ids),
+                HttpStatus.OK
+        );
+    }
+
+    @GetMapping("/getProfileId/{id}")
+    public ResponseEntity<Long> getProfileId(@PathVariable Long id) throws HMSUException {
+        return new ResponseEntity<>(
+                doctorService.getDoctorById(id).getProfilePictureId(),
                 HttpStatus.OK
         );
     }

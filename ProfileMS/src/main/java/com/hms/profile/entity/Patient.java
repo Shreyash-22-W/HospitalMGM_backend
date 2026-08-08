@@ -26,6 +26,7 @@ public class Patient {
     @Column(unique = true)
     private String email;
     private LocalDate dob;
+    private Long profilePictureId;
     private String phone;
     private String address;
 
@@ -37,9 +38,21 @@ public class Patient {
 
 
 
-    public PatientDTO toDTO(){
+    public PatientDTO toDTO() {
 
-        return new PatientDTO(this.id,this.name,this.email,this.dob,this.phone,this.address,this.aadharNo,this.bloodGroup,this.allergies, this.chronicDisease);
+        return new PatientDTO(
+                this.id,
+                this.name,
+                this.email,
+                this.profilePictureId,
+                this.dob,
+                this.phone,
+                this.address,
+                this.aadharNo,
+                this.bloodGroup,
+                this.allergies,
+                this.chronicDisease
+        );
     }
 
 

@@ -3,15 +3,6 @@
   <component name="CompilerConfiguration">
     <annotationProcessing>
       <profile default="true" name="Default" enabled="true" />
-      <profile name="Annotation profile for UserMS" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
-        </processorPath>
-        <module name="UserMS" />
-      </profile>
       <profile name="Maven default annotation processors profile" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
@@ -20,6 +11,17 @@
         <module name="GatewayMS" />
         <module name="Eureka-Server" />
         <module name="ProfileMS" />
+        <module name="PharmacyMS" />
+      </profile>
+      <profile name="Annotation profile for MediaMS" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
+        </processorPath>
+        <module name="UserMS" />
+        <module name="media" />
       </profile>
     </annotationProcessing>
   </component>
@@ -28,8 +30,10 @@
       <module name="Appointment" options="-parameters" />
       <module name="Eureka-Server" options="-parameters" />
       <module name="GatewayMS" options="-parameters" />
+      <module name="PharmacyMS" options="-parameters" />
       <module name="ProfileMS" options="-parameters" />
       <module name="UserMS" options="-parameters" />
+      <module name="media" options="-parameters" />
     </option>
   </component>
 </project>

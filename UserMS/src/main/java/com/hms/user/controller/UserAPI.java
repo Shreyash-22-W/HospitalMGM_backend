@@ -2,7 +2,9 @@ package com.hms.user.controller;
 
 
 import com.hms.user.Exception.HMSUException;
+import com.hms.user.clients.Profile;
 import com.hms.user.dto.LoginDTO;
+import com.hms.user.dto.RegistrationCountsDTO;
 import com.hms.user.dto.ResponseDTO;
 import com.hms.user.dto.UserDTO;
 import com.hms.user.jwt.JwtUtil;
@@ -65,10 +67,23 @@ public class UserAPI
 
     }
 
+    @GetMapping("/getProfile/{id}")
+    public ResponseEntity<Long> getProfile(@PathVariable Long id) throws HMSUException {
+        return new ResponseEntity<>(userService.getProfile(id), HttpStatus.OK);
+    }
+
     @GetMapping("/test")
     public  ResponseEntity<String> test(){
         return new ResponseEntity<>("Test",HttpStatus.OK);
     }
 
 
+    @GetMapping("/getRegistrationCounts")
+    public ResponseEntity<RegistrationCountsDTO> getMonthlyRegistrationCounts() {
+
+        return new ResponseEntity<>(
+                userService.getMonthlyRegistrationCounts(),
+                HttpStatus.OK
+        );
+    }
 }

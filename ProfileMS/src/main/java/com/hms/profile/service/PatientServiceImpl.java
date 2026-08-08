@@ -1,12 +1,15 @@
 package com.hms.profile.service;
 
 
+import com.hms.profile.dto.DoctorDropdown;
 import com.hms.profile.dto.PatientDTO;
 import com.hms.profile.entity.Patient;
 import com.hms.profile.exception.HMSUException;
 import com.hms.profile.repository.PatientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class PatientServiceImpl implements PatientService
@@ -46,5 +49,20 @@ public class PatientServiceImpl implements PatientService
     @Override
     public Boolean patientExists(Long id) throws HMSUException {
         return patientRepository.existsById(id);
+    }
+
+    @Override
+    public List<DoctorDropdown> getPatientById(List<Long> ids) throws HMSUException {
+        return patientRepository.findAllPatientDropdownsByIds(ids);
+
+    }
+
+    @Override
+    public List<PatientDTO> getAllPatients() throws HMSUException {
+
+        return ((List<Patient>) patientRepository.findAll())
+                .stream()
+                .map(Patient::toDTO)
+                .toList();
     }
 }
