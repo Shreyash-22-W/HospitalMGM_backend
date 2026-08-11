@@ -42,5 +42,7 @@ public interface AppointmentService
 
     List<AppointmentDetails>getTodaysAppointments();
 
+    List<AppointmentDetails> getAllAppointments() throws HMSUException;
+
 
 }

@@ -6,9 +6,7 @@ import com.hms.appointment.dto.MedicineDTO;
 import com.hms.appointment.dto.PrescriptionDetails;
 import com.hms.appointment.dto.RecordDetails;
 import com.hms.appointment.exception.HMSUException;
-import com.hms.appointment.service.ApRecordService;
-import com.hms.appointment.service.MedicineService;
-import com.hms.appointment.service.PrescriptionService;
+import com.hms.appointment.service.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,6 +27,10 @@ public class ApRecordAPI {
     private final PrescriptionService prescriptionService;
 
     private final MedicineService medicineService;
+
+    private final ReportPDFService reportPDFService;
+
+    private final PrescriptionPDFService prescriptionPDFService;
 
     @PostMapping("/create")
     public ResponseEntity<Long> createAppointmentReport(
@@ -127,6 +129,51 @@ public class ApRecordAPI {
                 medicineService.getAllMedicinesByPrescriptionId(prescriptionId),
                 HttpStatus.OK
         );
+    }
+
+    @GetMapping("/download/{recordId}")
+    public ResponseEntity<byte[]> downloadReport(
+            @PathVariable Long recordId)
+            throws HMSUException {
+
+        byte[] pdf =
+                reportPDFService.generateReport(recordId);
+
+        return ResponseEntity.ok()
+                .header(
+                        "Content-Disposition",
+                        "attachment; filename=medical-report-" + recordId + ".pdf"
+                )
+                .header(
+                        "Content-Type",
+                        "application/pdf"
+                )
+                .body(pdf);
+    }
+
+
+    @GetMapping("/downloadPrescription/{prescriptionId}")
+    public ResponseEntity<byte[]> downloadPrescription(
+            @PathVariable Long prescriptionId)
+            throws HMSUException {
+
+        byte[] pdf =
+                prescriptionPDFService.generatePrescription(
+                        prescriptionId
+                );
+
+        return ResponseEntity.ok()
+                .header(
+                        "Content-Disposition",
+                        "attachment; filename=prescription-"
+                                + prescriptionId
+                                + ".pdf"
+                )
+                .header(
+                        "Content-Type",
+                        "application/pdf"
+                )
+                .body(pdf);
     }
 
 }

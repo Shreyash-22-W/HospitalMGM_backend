@@ -4,6 +4,7 @@ import com.hms.appointment.dto.AppointmentDetails;
 import com.hms.appointment.dto.MonthlyVisitDTO;
 import com.hms.appointment.dto.ReasonCountDTO;
 import com.hms.appointment.entity.Appointment;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
@@ -11,7 +12,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-public interface AppointmentRepository extends CrudRepository<Appointment,Long>
+public interface AppointmentRepository extends JpaRepository<Appointment,Long>
 {
     @Query("""
 SELECT new com.hms.appointment.dto.AppointmentDetails(

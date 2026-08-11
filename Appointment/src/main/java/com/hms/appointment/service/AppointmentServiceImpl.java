@@ -237,6 +237,47 @@ public class AppointmentServiceImpl implements AppointmentService {
                 .toList();
     }
 
+    @Override
+    public List<AppointmentDetails> getAllAppointments() throws HMSUException {
+
+        return appointmentRepository.findAll()
+                .stream()
+                .map(appointment -> {
+
+                    DoctorDTO doctorDTO;
+                    PatientDTO patientDTO;
+
+                    try {
+                        doctorDTO = profileClient.getDoctorById(appointment.getDoctorId());
+                    } catch (Exception e) {
+                        doctorDTO = new DoctorDTO();
+                        doctorDTO.setName("Unknown Doctor");
+                    }
+
+                    try {
+                        patientDTO = profileClient.getPatientById(appointment.getPatientId());
+                    } catch (Exception e) {
+                        patientDTO = new PatientDTO();
+                        patientDTO.setName("Unknown Patient");
+                    }
+
+                    return new AppointmentDetails(
+                            appointment.getId(),
+                            appointment.getPatientId(),
+                            patientDTO.getName(),
+                            patientDTO.getEmail(),
+                            patientDTO.getPhone(),
+                            appointment.getDoctorId(),
+                            doctorDTO.getName(),
+                            appointment.getAppointmentTime(),
+                            appointment.getStatus(),
+                            appointment.getReason(),
+                            appointment.getNotes()
+                    );
+                })
+                .toList();
+    }
+
 
 }
 

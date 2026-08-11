@@ -80,6 +80,15 @@ public class PatientAPI
         );
     }
 
+    @GetMapping("/getAll")
+    public ResponseEntity<List<PatientDTO>> getAllPatients()
+            throws HMSUException {
+
+        return new ResponseEntity<>(
+                patientService.getAllPatients(),
+                HttpStatus.OK
+        );
+    }
 
 
 }

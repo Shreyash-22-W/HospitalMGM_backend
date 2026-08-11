@@ -159,5 +159,15 @@ public class AppointmentAPI {
     }
 
 
+    @GetMapping("/getAll")
+    public ResponseEntity<List<AppointmentDetails>> getAllAppointments()
+            throws HMSUException {
+
+        return new ResponseEntity<>(
+                appointmentService.getAllAppointments(),
+                HttpStatus.OK
+        );
+    }
+
 
 }

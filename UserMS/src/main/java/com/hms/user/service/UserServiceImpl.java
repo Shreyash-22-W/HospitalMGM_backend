@@ -87,6 +87,22 @@ public class UserServiceImpl implements UserService
         return userRepository.findByEmail(email).orElseThrow(()->new HMSUException("USER_NOT_FOUND")).toDTO();
     }
 
+//    @Override
+//    public Long getProfile(Long id) throws HMSUException {
+//
+//        User user = userRepository.findById(id)
+//                .orElseThrow(() -> new HMSUException("USER_NOT_FOUND"));
+//
+//        if (user.getRole().equals(Roles.DOCTOR)) {
+//            return profileClient.getDoctor(id);
+//        } else if (user.getRole().equals(Roles.PATIENT)) {
+//            return profileClient.getPatient(id);
+//        }
+//
+//        throw new HMSUException("INVALID_USER_ROLE");
+//    }
+
+
     @Override
     public Long getProfile(Long id) throws HMSUException {
 
@@ -94,9 +110,10 @@ public class UserServiceImpl implements UserService
                 .orElseThrow(() -> new HMSUException("USER_NOT_FOUND"));
 
         if (user.getRole().equals(Roles.DOCTOR)) {
-            return profileClient.getDoctor(id);
+            return profileClient.getDoctor(user.getProfileId());
+
         } else if (user.getRole().equals(Roles.PATIENT)) {
-            return profileClient.getPatient(id);
+            return profileClient.getPatient(user.getProfileId());
         }
 
         throw new HMSUException("INVALID_USER_ROLE");
