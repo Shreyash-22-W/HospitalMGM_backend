@@ -42,10 +42,7 @@ public class MedicineServiceImpl implements MedicineService
                 .toList();
 
 
-//        return medicineRepository.findAllByPrescription_Id(prescriptionId)
-//                .stream()
-//                .map(Medicine::toDTO)
-//                .toList();
+
 
 
     }

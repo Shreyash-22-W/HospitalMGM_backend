@@ -28,8 +28,10 @@ public class PrescriptionServiceImpl implements PrescriptionService {
 
     private final ProfileClient profileClient;
 
+    private final AppointmentService appointmentService;
+
     @Override
-    public Long savePrescription(PrescriptionDTO request) {
+    public Long savePrescription(PrescriptionDTO request) throws HMSUException {
         request.setPrescriptionDate(LocalDate.now());
         Long prescriptionId = prescriptionRepository
                 .save(request.toEntity())
@@ -40,6 +42,8 @@ public class PrescriptionServiceImpl implements PrescriptionService {
         });
 
         medicineService.saveAllMedicines(request.getMedicines());
+
+        appointmentService.completeAppointment(request.getAppointmentId());
 
         return prescriptionId;
     }
@@ -154,7 +158,6 @@ public class PrescriptionServiceImpl implements PrescriptionService {
                                 DoctorName::getName
                         ));
 
-        // was never built — patientNames was fetched but never converted to a map
         Map<Long, String> patientMap =
                 patientNames.stream()
                         .collect(Collectors.toMap(
@@ -167,7 +170,6 @@ public class PrescriptionServiceImpl implements PrescriptionService {
             String doctorName =
                     doctorMap.get(details.getDoctorId());
 
-            // removed the wrong re-declaration of patientIds inside forEach
             String patientName =
                     patientMap.get(details.getPatientId());
 
@@ -199,9 +201,3 @@ public class PrescriptionServiceImpl implements PrescriptionService {
         return medicineService.getMedicinesByPrescriptionIds(pIds);
     }
 }
-
-
-
-
-
-

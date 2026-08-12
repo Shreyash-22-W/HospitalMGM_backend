@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface PrescriptionService
 {
-    public Long savePrescription(PrescriptionDTO request);
+    public Long savePrescription(PrescriptionDTO request) throws HMSUException;
 
     public PrescriptionDTO getPrescriptionByAppointmentId(Long appointmentId) throws HMSUException;
 
@@ -20,4 +20,5 @@ public interface PrescriptionService
     public List<PrescriptionDetails> getPrescriptions() throws HMSUException;
 
     List<MedicineDTO>getMedicineByPatientId(Long patientId) throws HMSUException;
+
 }

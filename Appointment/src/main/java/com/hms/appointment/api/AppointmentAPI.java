@@ -14,7 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/appointment" )
-@CrossOrigin   // Remove in production
+@CrossOrigin
 public class AppointmentAPI {
 
     @Autowired

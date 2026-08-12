@@ -39,12 +39,7 @@ public class SecurityConfg {
     }
 
 
-    // http.authorizeHttpRequests((requests)->requests.requestMatchers("/**").permitAll().anyRequest().authenticated());
-    // http.csrf(csrf -> csrf.disable());  //check versions if you face any issuses
-    //return http.build();
 
-
-    //code changed
 
 
 }
