@@ -79,6 +79,12 @@ public class AppointmentServiceImpl implements AppointmentService {
     @Override
     public void completeAppointment(Long appointmentId) throws HMSUException {
 
+        Appointment appointment = appointmentRepository.findById(appointmentId)
+                .orElseThrow(() -> new HMSUException("APPOINTMENT_NOT_FOUND"));
+
+        appointment.setStatus(Status.COMPLETED);
+
+        appointmentRepository.save(appointment);
     }
 
     @Override

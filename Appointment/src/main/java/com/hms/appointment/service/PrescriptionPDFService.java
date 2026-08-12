@@ -31,11 +31,7 @@ public class PrescriptionPDFService {
     public byte[] generatePrescription(Long prescriptionId)
             throws HMSUException {
 
-        /*
-         * ==========================================
-         * GET PRESCRIPTION
-         * ==========================================
-         */
+
 
         PrescriptionDTO prescription =
                 prescriptionService.getPrescriptionById(prescriptionId);
@@ -52,11 +48,7 @@ public class PrescriptionPDFService {
         System.out.println("==========================================");
 
 
-        /*
-         * ==========================================
-         * GET DOCTOR NAME
-         * ==========================================
-         */
+
 
         String doctorName = "Unknown Doctor";
 
@@ -113,11 +105,7 @@ public class PrescriptionPDFService {
         }
 
 
-        /*
-         * ==========================================
-         * GET PATIENT NAME
-         * ==========================================
-         */
+
 
         String patientName = "Unknown Patient";
 
@@ -174,11 +162,7 @@ public class PrescriptionPDFService {
         }
 
 
-        /*
-         * ==========================================
-         * CREATE PDF
-         * ==========================================
-         */
+
 
         ByteArrayOutputStream outputStream =
                 new ByteArrayOutputStream();
@@ -196,11 +180,7 @@ public class PrescriptionPDFService {
             document.open();
 
 
-            /*
-             * ==========================================
-             * FONTS
-             * ==========================================
-             */
+
 
             Font titleFont =
                     FontFactory.getFont(
@@ -227,11 +207,6 @@ public class PrescriptionPDFService {
                     );
 
 
-            /*
-             * ==========================================
-             * HEADER
-             * ==========================================
-             */
 
             Paragraph pulse =
                     new Paragraph(
@@ -271,11 +246,7 @@ public class PrescriptionPDFService {
             );
 
 
-            /*
-             * ==========================================
-             * PATIENT
-             * ==========================================
-             */
+
 
             document.add(
                     new Paragraph(
@@ -286,11 +257,7 @@ public class PrescriptionPDFService {
             );
 
 
-            /*
-             * ==========================================
-             * DOCTOR
-             * ==========================================
-             */
+
 
             document.add(
                     new Paragraph(
@@ -301,11 +268,7 @@ public class PrescriptionPDFService {
             );
 
 
-            /*
-             * ==========================================
-             * PRESCRIPTION DATE
-             * ==========================================
-             */
+
 
             String prescriptionDate = "-";
 
@@ -331,11 +294,7 @@ public class PrescriptionPDFService {
             );
 
 
-            /*
-             * ==========================================
-             * PRESCRIPTION ID
-             * ==========================================
-             */
+
 
             document.add(
                     new Paragraph(
@@ -356,11 +315,6 @@ public class PrescriptionPDFService {
             );
 
 
-            /*
-             * ==========================================
-             * MEDICINES
-             * ==========================================
-             */
 
             Paragraph medicinesTitle =
                     new Paragraph(
@@ -394,9 +348,6 @@ public class PrescriptionPDFService {
                 for (MedicineDTO medicine :
                         medicines) {
 
-                    /*
-                     * Medicine Name
-                     */
 
                     document.add(
                             new Paragraph(
@@ -410,9 +361,7 @@ public class PrescriptionPDFService {
                     );
 
 
-                    /*
-                     * Type
-                     */
+
 
                     if (medicine.getType() != null
                             && !medicine.getType().isBlank()) {
@@ -427,9 +376,7 @@ public class PrescriptionPDFService {
                     }
 
 
-                    /*
-                     * Dosage
-                     */
+
 
                     if (medicine.getDosage() != null
                             && !medicine.getDosage().isBlank()) {
@@ -444,9 +391,7 @@ public class PrescriptionPDFService {
                     }
 
 
-                    /*
-                     * Frequency
-                     */
+
 
                     if (medicine.getFrequency() != null
                             && !medicine.getFrequency().isBlank()) {
@@ -461,9 +406,7 @@ public class PrescriptionPDFService {
                     }
 
 
-                    /*
-                     * Duration
-                     */
+
 
                     if (medicine.getDuration() != null) {
 
@@ -478,9 +421,7 @@ public class PrescriptionPDFService {
                     }
 
 
-                    /*
-                     * Route
-                     */
+
 
                     if (medicine.getRoute() != null
                             && !medicine.getRoute().isBlank()) {
@@ -495,9 +436,7 @@ public class PrescriptionPDFService {
                     }
 
 
-                    /*
-                     * Instructions
-                     */
+
 
                     if (medicine.getInstructions() != null
                             && !medicine.getInstructions().isBlank()) {
@@ -537,11 +476,7 @@ public class PrescriptionPDFService {
             );
 
 
-            /*
-             * ==========================================
-             * NOTES
-             * ==========================================
-             */
+
 
             if (prescription.getNotes() != null
                     && !prescription
@@ -568,11 +503,7 @@ public class PrescriptionPDFService {
             }
 
 
-            /*
-             * ==========================================
-             * FOOTER
-             * ==========================================
-             */
+
 
             document.add(
                     new Paragraph(
@@ -587,11 +518,7 @@ public class PrescriptionPDFService {
             );
 
 
-            /*
-             * ==========================================
-             * CLOSE PDF
-             * ==========================================
-             */
+
 
             document.close();
 
@@ -612,11 +539,7 @@ public class PrescriptionPDFService {
     }
 
 
-    /*
-     * ==========================================
-     * SAFE VALUE
-     * ==========================================
-     */
+
 
     private String safe(Object value) {
 
