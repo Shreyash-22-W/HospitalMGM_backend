@@ -28,7 +28,6 @@ public class ApRecordAPI {
 
     private final MedicineService medicineService;
 
-    private final ReportPDFService reportPDFService;
 
     private final PrescriptionPDFService prescriptionPDFService;
 
@@ -131,25 +130,7 @@ public class ApRecordAPI {
         );
     }
 
-    @GetMapping("/download/{recordId}")
-    public ResponseEntity<byte[]> downloadReport(
-            @PathVariable Long recordId)
-            throws HMSUException {
 
-        byte[] pdf =
-                reportPDFService.generateReport(recordId);
-
-        return ResponseEntity.ok()
-                .header(
-                        "Content-Disposition",
-                        "attachment; filename=medical-report-" + recordId + ".pdf"
-                )
-                .header(
-                        "Content-Type",
-                        "application/pdf"
-                )
-                .body(pdf);
-    }
 
 
     @GetMapping("/downloadPrescription/{prescriptionId}")

@@ -7,6 +7,8 @@ import com.hms.appointment.dto.MonthlyVisitDTO;
 import com.hms.appointment.dto.ReasonCountDTO;
 import com.hms.appointment.exception.HMSUException;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface AppointmentService
@@ -44,5 +46,5 @@ public interface AppointmentService
 
     List<AppointmentDetails> getAllAppointments() throws HMSUException;
 
-
+    List<LocalDateTime> getAvailableSlots(Long doctorId, LocalDate date) throws HMSUException;
 }

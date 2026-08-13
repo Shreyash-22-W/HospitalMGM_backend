@@ -138,4 +138,7 @@ ORDER BY EXTRACT(MONTH FROM a.appointmentTime)
   List<Appointment> findByAppointmentTimeBetween(LocalDateTime startOfDay, LocalDateTime endOfDay);
 
 
+
+    List<Appointment> findByDoctorIdAndAppointmentTimeBetween(Long doctorId, LocalDateTime startOfDay, LocalDateTime endOfDay);
+
 }

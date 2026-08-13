@@ -11,9 +11,11 @@ import com.hms.appointment.repository.AppointmentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -52,6 +54,19 @@ public class AppointmentServiceImpl implements AppointmentService {
 
         if (patientExists == null || !patientExists) {
             throw new HMSUException("PATIENT_NOT_FOUND");
+        }
+
+        boolean slotTaken = appointmentRepository
+                .findByDoctorIdAndAppointmentTimeBetween(
+                        appointmentDTO.getDoctorId(),
+                        appointmentDTO.getAppointmentTime(),
+                        appointmentDTO.getAppointmentTime()
+                )
+                .stream()
+                .anyMatch(appointment -> appointment.getStatus() != Status.CANCELLED);
+
+        if (slotTaken) {
+            throw new HMSUException("SLOT_ALREADY_BOOKED");
         }
 
         appointmentDTO.setStatus(Status.SCHEDULED);
@@ -282,6 +297,50 @@ public class AppointmentServiceImpl implements AppointmentService {
                     );
                 })
                 .toList();
+    }
+
+
+
+    @Override
+    public List<LocalDateTime> getAvailableSlots(Long doctorId, LocalDate date) throws HMSUException {
+
+        if (date.getDayOfWeek() == DayOfWeek.SUNDAY) {
+            return new ArrayList<>();
+        }
+
+        LocalTime startTime = LocalTime.of(9, 0);
+        LocalTime endTime = LocalTime.of(17, 0);
+        int slotMinutes = 30;
+
+        // Generate all possible slots for the day
+        List<LocalDateTime> allSlots = new ArrayList<>();
+        LocalTime current = startTime;
+        while (current.isBefore(endTime)) {
+            allSlots.add(LocalDateTime.of(date, current));
+            current = current.plusMinutes(slotMinutes);
+        }
+
+
+        if (date.isEqual(LocalDate.now())) {
+            LocalDateTime now = LocalDateTime.now();
+            allSlots.removeIf(slot -> !slot.isAfter(now));
+        }
+
+
+        LocalDateTime startOfDay = date.atStartOfDay();
+        LocalDateTime endOfDay = date.atTime(LocalTime.MAX);
+
+        List<LocalDateTime> bookedSlots = appointmentRepository
+                .findByDoctorIdAndAppointmentTimeBetween(doctorId, startOfDay, endOfDay)
+                .stream()
+                .filter(appointment -> appointment.getStatus() != Status.CANCELLED)
+                .map(Appointment::getAppointmentTime)
+                .toList();
+
+
+        allSlots.removeAll(bookedSlots);
+
+        return allSlots;
     }
 
 
