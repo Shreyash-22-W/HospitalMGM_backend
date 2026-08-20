@@ -1,10 +1,9 @@
-package com.hms.appointment.api;
+package com.hms.appointment.controller;
 
 import com.hms.appointment.dto.*;
 import com.hms.appointment.exception.HMSUException;
 import com.hms.appointment.service.AppointmentService;
 import com.hms.appointment.service.PrescriptionService;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;

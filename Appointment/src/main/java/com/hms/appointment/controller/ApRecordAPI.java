@@ -1,4 +1,4 @@
-package com.hms.appointment.api;
+package com.hms.appointment.controller;
 
 
 import com.hms.appointment.dto.ApRecordDTO;
